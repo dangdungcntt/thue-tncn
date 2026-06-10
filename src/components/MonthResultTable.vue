@@ -4,8 +4,8 @@ import CompareLabel from './CompareLabel.vue';
 import InfoTooltip from './InfoTooltip.vue';
 
 defineProps<{
-  monthlyResultRows: ResultRow[],
-  monthlyResultRows2026: ResultRow[],
+  before: ResultRow[],
+  after: ResultRow[],
 }>()
 </script>
 <template>
@@ -14,18 +14,15 @@ defineProps<{
       <tr>
         <th class="border p-2"></th>
         <th class="border p-2 text-center">
-          KQT 2025
-          <div class="text-xs font-normal">Tháng 3/2026</div>
+          Trước <br>1/7/2026
         </th>
         <th class="border p-2 text-center">
-          KQT 2026
-          <div class="text-xs font-normal">Tháng 3/2027</div>
+          Từ <br>1/7/2026
         </th>
       </tr>
     </thead>
     <tbody>
-      <tr v-for="(row, i) in monthlyResultRows" :key="i" class="hover:bg-gray-200"
-        :class="{ 'bg-gray-100': i % 2 == 0 }">
+      <tr v-for="(row, i) in before" :key="i" class="hover:bg-gray-200" :class="{ 'bg-gray-100': i % 2 == 0 }">
         <td class="border p-2" :class="{ 'font-semibold': row.heading }">
           {{ row.label }}
           <InfoTooltip v-if="row.tooltip" :tooltip="row.tooltip" />
@@ -37,12 +34,11 @@ defineProps<{
         </td>
         <td class="border p-2 text-end" :class="{ 'font-semibold': row.heading }">
           <div v-if="row.compare">
-            <CompareLabel :left="row.value" :right="monthlyResultRows2026[i]!.value" :inverse="row.invertCompare" />
+            <CompareLabel :left="row.value" :right="after[i]!.value" :inverse="row.invertCompare" />
           </div>
 
-          <InfoTooltip v-if="monthlyResultRows2026[i]!.value_tooltip"
-            :tooltip="monthlyResultRows2026[i]!.value_tooltip" />
-          {{ monthlyResultRows2026[i]!.value }}
+          <InfoTooltip v-if="after[i]!.value_tooltip" :tooltip="after[i]!.value_tooltip" />
+          {{ after[i]!.value }}
         </td>
       </tr>
     </tbody>

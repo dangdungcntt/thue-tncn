@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Zones } from '@/model';
-import { TaxConfig2025, TaxConfig2026 } from '@/config';
+import { TaxConfigLatest } from '@/config';
 import { formatNumber } from '@/libs/utils';
 
 </script>
@@ -10,10 +10,7 @@ import { formatNumber } from '@/libs/utils';
       <tr>
         <th class="border p-2">Vùng</th>
         <th class="border p-2 text-center">
-          2025<br />(đồng)
-        </th>
-        <th class="border p-2 text-center">
-          2026<br />(đồng)
+          Lương tối thiểu
         </th>
       </tr>
     </thead>
@@ -23,10 +20,7 @@ import { formatNumber } from '@/libs/utils';
           Vùng {{ row.label }}
         </td>
         <td class="border p-2 text-center">
-          {{ formatNumber(TaxConfig2025.minMonthlySalaryByZone[row.value]) }}
-        </td>
-        <td class="border p-2 text-center">
-          {{ formatNumber(TaxConfig2026.minMonthlySalaryByZone[row.value]) }}
+          {{ formatNumber(TaxConfigLatest.minMonthlySalaryByZone[row.value]) }}
         </td>
       </tr>
     </tbody>

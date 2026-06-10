@@ -167,7 +167,6 @@ export function useIncomeCalculator(taxConfig: TaxConfig, state: Reactive<Income
                 label: 'Giảm trừ gia cảnh (2)',
                 value: formatNumber(totalDeduction.value),
                 heading: true,
-                compare: true,
             },
             {
                 label: 'Bản thân',
@@ -184,18 +183,22 @@ export function useIncomeCalculator(taxConfig: TaxConfig, state: Reactive<Income
             },
             {
                 label: `BHXH (${taxConfig.socialInsurancePercent}%)`,
-                tooltip: isMaxSocialInsurance && `Trần BHXH: ${formatNumber(monthlySocialInsuranceSalary.value)}đ`,
+                value_tooltip: isMaxSocialInsurance && `Trần BHXH: ${formatNumber(monthlySocialInsuranceSalary.value)}đ`,
                 value: formatNumber(monthlyInsurance.value.socialInsurance),
             },
             {
                 label: `BHYT (${taxConfig.healthInsurancePercent}%)`,
-                tooltip: isMaxSocialInsurance && `Trần BHYT: ${formatNumber(monthlySocialInsuranceSalary.value)}đ`,
+                value_tooltip: isMaxSocialInsurance && `Trần BHYT: ${formatNumber(monthlySocialInsuranceSalary.value)}đ`,
                 value: formatNumber(monthlyInsurance.value.healthInsurance),
+                compare: true,
+                invertCompare: true,
             },
             {
                 label: `BHTN (${taxConfig.employmentInsurancePercent}%)`,
                 value_tooltip: isMaxEmploymentInsurance && `Trần BHTN: ${formatNumber(monthlyEmploymentInsuranceSalary.value)}đ`,
                 value: formatNumber(monthlyInsurance.value.employmentInsurance),
+                compare: true,
+                invertCompare: true,
             },
             {
                 label: 'Thu nhập tính thuế (4) = (1) - (2) - (3)',

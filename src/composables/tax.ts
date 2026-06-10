@@ -97,7 +97,6 @@ export function useTaxCalculator(taxConfig: TaxConfig, state: Reactive<TaxInputF
                 label: 'Giảm trừ gia cảnh (2)',
                 value: formatNumber(totalDeduction.value),
                 heading: true,
-                compare: true,
             },
             {
                 label: 'Bản thân',
@@ -155,7 +154,6 @@ export function useTaxCalculator(taxConfig: TaxConfig, state: Reactive<TaxInputF
                 label: 'Giảm trừ gia cảnh (2)',
                 value: formatNumber(totalDeduction.value / 12),
                 heading: true,
-                compare: true,
             },
             {
                 label: 'Bản thân',
@@ -172,13 +170,17 @@ export function useTaxCalculator(taxConfig: TaxConfig, state: Reactive<TaxInputF
             },
             {
                 label: `BHXH (${taxConfig.socialInsurancePercent}%)`,
-                tooltip: isMaxSocialInsurance && `Trần BHXH: ${formatNumber(monthlySocialInsuranceSalary.value)}đ`,
+                value_tooltip: isMaxSocialInsurance && `Trần BHXH: ${formatNumber(monthlySocialInsuranceSalary.value)}đ`,
                 value: formatNumber(monthlyInsurance.value.socialInsurance),
+                compare: true,
+                invertCompare: true,
             },
             {
                 label: `BHYT (${taxConfig.healthInsurancePercent}%)`,
-                tooltip: isMaxSocialInsurance && `Trần BHYT: ${formatNumber(monthlySocialInsuranceSalary.value)}đ`,
+                value_tooltip: isMaxSocialInsurance && `Trần BHYT: ${formatNumber(monthlySocialInsuranceSalary.value)}đ`,
                 value: formatNumber(monthlyInsurance.value.healthInsurance),
+                compare: true,
+                invertCompare: true,
             },
             {
                 label: `BHTN (${taxConfig.employmentInsurancePercent}%)`,

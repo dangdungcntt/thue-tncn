@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import { computed, reactive, watch } from "vue";
 import { useTaxCalculator, useTaxLevelRows } from "@/composables/tax";
-import { TaxConfig2025, TaxConfig2026 } from "@/config";
-import { SalaryInsuranceModes, Zones, type TaxInputForm, type TaxLevelRow } from "@/model";
-import CompareLabel from "@/components/CompareLabel.vue";
+import { TaxConfigBefore, TaxConfigLatest } from "@/config";
+import { SalaryInsuranceModes, Zones, type TaxInputForm } from "@/model";
 import TaxLevelRowElement from "@/components/TaxLevelRowElement.vue";
 import InputCurrency from "@/components/InputCurrency.vue";
 import RuleText from "@/components/RuleText.vue";
@@ -49,33 +48,9 @@ const showMonthlyTax = computed(() => {
   return state.salaryMode === 'month' && state.insuranceMode == 'salary';
 });
 
-const { resultRows, monthlyResultRows, monthlyTaxSalary } = useTaxCalculator(TaxConfig2025, state);
-const { resultRows: resultRows2026, monthlyResultRows: monthlyResultRows2026, monthlyTaxSalary: monthlyTaxSalary2026 } = useTaxCalculator(TaxConfig2026, state);
-const { taxLevelRows } = useTaxLevelRows(TaxConfig2025, monthlyTaxSalary);
-const { taxLevelRows: taxLevelRows2026 } = useTaxLevelRows(TaxConfig2026, monthlyTaxSalary2026);
-
-const convertedtaxLevelRows2026 = computed(() => {
-  const results: TaxLevelRow[] = [];
-
-  taxLevelRows2026.value.forEach((taxLevel, index) => {
-    results.push(taxLevel);
-    if (index <= 1 || index == taxLevelRows2026.value.length - 1) {
-      results.push({
-        taxLevel: {
-          min: 0,
-          max: 0,
-          percent: 0
-        }
-      });
-    }
-  });
-
-  return results;
-})
-
-function getRowSpan(index: number) {
-  return convertedtaxLevelRows2026.value[index + 1]!.taxLevel.percent == 0 ? 2 : 1
-}
+const { monthlyResultRows: monthlyResultRowsBefore } = useTaxCalculator(TaxConfigBefore, state);
+const { resultRows, monthlyResultRows, monthlyTaxSalary } = useTaxCalculator(TaxConfigLatest, state);
+const { taxLevelRows } = useTaxLevelRows(TaxConfigLatest, monthlyTaxSalary);
 
 </script>
 
@@ -126,7 +101,7 @@ function getRowSpan(index: number) {
       <template v-if="showMonthlyTax">
         <hr class="my-6">
         <h6 class="text-xl font-medium my-4">Thuế thu nhập cá nhân hàng tháng</h6>
-        <MonthResultTable :monthly-result-rows="monthlyResultRows" :monthly-result-rows-2026="monthlyResultRows2026" />
+        <MonthResultTable :before="monthlyResultRowsBefore" :after="monthlyResultRows" />
       </template>
     </div>
     <div class="col-span-12 lg:col-span-7">
@@ -137,10 +112,6 @@ function getRowSpan(index: number) {
           <tr>
             <th class="border p-2"></th>
             <th class="border p-2 text-center">
-              KQT 2025
-              <div class="text-xs font-normal">Tháng 3/2026</div>
-            </th>
-            <th class="border p-2 text-center">
               KQT 2026
               <div class="text-xs font-normal">Tháng 3/2027</div>
             </th>
@@ -150,14 +121,7 @@ function getRowSpan(index: number) {
           <tr v-for="(row, i) in resultRows" :key="i" class="hover:bg-gray-200" :class="{ 'bg-gray-100': i % 2 == 0 }">
             <td class="border p-2" :class="{ 'font-semibold': row.heading }">{{ row.label }}</td>
             <td class="border p-2 text-end" :class="{ 'font-semibold': row.heading }">
-              <div v-if="row.compare">&nbsp;</div>
               {{ row.value }}
-            </td>
-            <td class="border p-2 text-end" :class="{ 'font-semibold': row.heading }">
-              <div v-if="row.compare">
-                <CompareLabel :left="row.value" :right="resultRows2026[i]!.value" :inverse="row.invertCompare" />
-              </div>
-              {{ resultRows2026[i]!.value }}
             </td>
           </tr>
         </tbody>
@@ -171,30 +135,17 @@ function getRowSpan(index: number) {
     <div class="relative overflow-x-auto rounded-base border border-default">
       <table class="text-left w-full min-w-225">
         <thead class="bg-neutral-secondary-soft border-b border-default text-center">
-          <tr class="border-b border-default">
-            <th class="p-2 border-r" colspan="4">Hiện hành</th>
-            <th class="p-2" colspan="4">Luật thuế TNCN sửa đổi 2025</th>
-          </tr>
           <tr>
             <th class="border-r p-2">Bậc</th>
             <th class="border-r p-2">Phần TNTT/năm <br>(triệu đồng)</th>
             <th class="border-r p-2">Phần TNTT/tháng <br>(triệu đồng)</th>
             <th class="border-r p-2">Thuế suất <br>(%)</th>
-            <th class="border-r p-2">Bậc</th>
-            <th class="border-r p-2">Phần TNTT/năm <br>(triệu đồng)</th>
-            <th class="border-r p-2">Phần TNTT/tháng <br>(triệu đồng)</th>
-            <th class="p-2">Thuế suất <br>(%)</th>
           </tr>
         </thead>
         <tbody>
           <tr v-for="(taxLevelRow, index) in taxLevelRows" :key="index"
             class="hover:bg-gray-200 odd:bg-neutral-primary even:bg-neutral-secondary-soft border-b border-default">
             <TaxLevelRowElement :tax-level-row="taxLevelRow" :rowspan="1" :level="index + 1" border-right />
-
-            <template v-if="convertedtaxLevelRows2026[index]!.taxLevel.percent != 0">
-              <TaxLevelRowElement :taxLevelRow="convertedtaxLevelRows2026[index]!" :rowspan="getRowSpan(index)"
-                :level="(index + 1) - Math.floor((index + 1) / 2.4)" />
-            </template>
           </tr>
         </tbody>
       </table>
