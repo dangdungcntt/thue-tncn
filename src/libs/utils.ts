@@ -40,3 +40,8 @@ export function getTaxLevelValue(taxLevel: TaxLevel, monthlyTaxSalary: number) {
 export function formatNumber(number: number) {
     return number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",")
 };
+
+export function parseCurrencyInput(input: string) {
+    const amount = Number(input.replace(/,/g, ''));
+    return Number.isFinite(amount) ? Math.min(Math.max(Math.round(amount), 0), Number.MAX_SAFE_INTEGER) : 0;
+}

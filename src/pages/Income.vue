@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { reactive } from "vue";
 import { useIncomeCalculator } from "@/composables/income";
-import { TaxConfigBefore, TaxConfigLatest } from "@/config";
+import { TaxConfigLate2026, TaxConfig2027 } from "@/config";
 import { SalaryInsuranceModes, Zones, type IncomeInputForm } from "@/model";
 import RuleText from "@/components/RuleText.vue";
 import MonthResultTable from "@/components/MonthResultTable.vue";
@@ -27,8 +27,12 @@ const state = reactive<IncomeInputForm>({
   zone: 'I',
 });
 
-const { monthlyResultRows: monthlyResultRowsBefore } = useIncomeCalculator(TaxConfigBefore, state);
-const { monthlyResultRows: monthlyResultRowsLatest, monthlyTaxSalary: monthlyTaxSalaryLatest } = useIncomeCalculator(TaxConfigLatest, state);
+const { monthlyResultRows: monthlyRows2026, belowRegionalMinimum: belowMinimum2026 } = useIncomeCalculator(TaxConfigLate2026, state);
+const {
+  monthlyResultRows: monthlyRows2027,
+  belowRegionalMinimum: belowMinimum2027,
+  monthlyTaxSalary: monthlyTaxSalary2027,
+} = useIncomeCalculator(TaxConfig2027, state);
 
 </script>
 
@@ -36,53 +40,53 @@ const { monthlyResultRows: monthlyResultRowsLatest, monthlyTaxSalary: monthlyTax
   <h1 class="text-center my-4 text-3xl font-medium">Tính lương Gross - Net</h1>
   <RuleText />
 
-  <div class="grid grid-cols-12 gap-5 md:gap-14">
-    <div class="col-span-12 lg:col-span-5 space-y-4">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-12">
+    <div class="min-w-0 lg:col-span-5 space-y-4">
       <h4 class="text-2xl font-medium my-2">Thông tin</h4>
       <div class="space-y-2">
-        <div class="flex gap-3">
-          <Label>
-            Số tiền
-          </Label>
-          <RadioItems v-model="state.inputMode" :items="InputModes" />
+        <div class="flex items-start gap-3">
+          <Label for="income-salary" class="shrink-0 leading-5">Số tiền</Label>
+          <RadioItems v-model="state.inputMode" :items="InputModes" aria-label="Loại số tiền" />
         </div>
-        <InputCurrency v-model="state.salaryInput" />
+        <InputCurrency id="income-salary" v-model="state.salaryInput" />
       </div>
       <div class="space-y-2">
-        <Label>Số người phụ thuộc </Label>
-        <Input v-model="state.numberOfDependent" type="number" />
+        <Label for="income-dependents">Số người phụ thuộc</Label>
+        <Input id="income-dependents" v-model="state.numberOfDependent" type="number" min="0" step="1" />
       </div>
       <div class="space-y-2">
-        <div class="flex gap-3">
-          <Label>
-            Bảo hiểm
-          </Label>
-          <RadioItems v-model="state.insuranceSalaryMode" :items="SalaryInsuranceModes" />
+        <div class="flex items-start gap-3">
+          <span class="shrink-0 text-sm font-medium leading-5">Bảo hiểm</span>
+          <RadioItems v-model="state.insuranceSalaryMode" :items="SalaryInsuranceModes" aria-label="Căn cứ đóng bảo hiểm" />
         </div>
-        <InputCurrency v-if="state.insuranceSalaryMode === 'custom'" v-model="state.insuranceSalaryInput" />
+        <template v-if="state.insuranceSalaryMode === 'custom'">
+          <Label for="income-insurance-salary">Lương làm căn cứ đóng bảo hiểm mỗi tháng</Label>
+          <InputCurrency id="income-insurance-salary" v-model="state.insuranceSalaryInput" />
+        </template>
       </div>
-      <div class="flex gap-3">
-        <Label>
-          Vùng
-        </Label>
-        <RadioItems v-model="state.zone" :items="Zones" />
+      <div class="flex items-start gap-3">
+        <span class="shrink-0 text-sm font-medium leading-5">Vùng đóng BHTN</span>
+        <RadioItems v-model="state.zone" :items="Zones" aria-label="Vùng đóng BHTN" />
       </div>
-      <div class="my-6 hidden lg:block">
-        <h6 class="text-xl font-medium my-4">Bảng lương tối thiểu vùng từ 1/1/2026</h6>
-        <div class="italic mb-2">Dùng làm căn cứ xác định mức đóng BHTN tối đa.</div>
+      <div class="my-6">
+        <h6 class="text-xl font-medium my-2">Lương tối thiểu vùng theo tháng</h6>
+        <p class="mb-2 text-sm text-muted-foreground">Trần tiền lương đóng BHTN bằng 20 lần lương tối thiểu vùng.</p>
         <MinSalaryTable />
       </div>
     </div>
-    <div class="col-span-12 lg:col-span-7">
+    <div class="min-w-0 lg:col-span-7">
       <hr class="my-4 lg:hidden">
       <h6 class="text-xl font-medium my-4">Thuế thu nhập cá nhân hàng tháng</h6>
-      <MonthResultTable :before="monthlyResultRowsBefore" :after="monthlyResultRowsLatest" />
+      <div class="overflow-x-auto">
+        <MonthResultTable :before="monthlyRows2026" :after="monthlyRows2027"
+          :below-minimum-before="belowMinimum2026" :below-minimum-after="belowMinimum2027" />
+      </div>
     </div>
   </div>
   <div>
     <hr class="mt-6">
     <h6 class="text-xl font-medium my-4">Bảng thuế suất thuế thu nhập cá nhân
     </h6>
-    <TaxLevelTable :monthly-tax-salary="monthlyTaxSalaryLatest" />
+    <TaxLevelTable :monthly-tax-salary="monthlyTaxSalary2027" />
   </div>
 </template>

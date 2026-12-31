@@ -1,24 +1,24 @@
 <script setup lang="ts">
 import { useTaxLevelRows } from '@/composables/tax';
 import TaxLevelRowElement from './TaxLevelRowElement.vue';
-import { TaxConfigLatest } from '@/config';
+import { TaxConfig2027 } from '@/config';
 
 const props = defineProps<{
   monthlyTaxSalary: number,
 }>()
 
-const { taxLevelRows } = useTaxLevelRows(TaxConfigLatest, () => props.monthlyTaxSalary);
+const { taxLevelRows } = useTaxLevelRows(TaxConfig2027, () => props.monthlyTaxSalary);
 
 </script>
 <template>
   <div class="relative overflow-x-auto rounded-base border border-default">
-    <table class="text-left w-full min-w-225">
+    <table class="text-left w-full text-xs sm:text-base">
       <thead class="bg-neutral-secondary-soft border-b border-default text-center">
         <tr>
-          <th class="border-r p-2">Bậc</th>
-          <th class="border-r p-2">Phần TNTT/năm <br>(triệu đồng)</th>
-          <th class="border-r p-2">Phần TNTT/tháng <br>(triệu đồng)</th>
-          <th class="border-r p-2">Thuế suất <br>(%)</th>
+          <th scope="col" class="border-r px-1 py-2 sm:px-2">Bậc</th>
+          <th scope="col" class="border-r px-1 py-2 sm:px-2">Phần TNTT/năm <br>(triệu đồng)</th>
+          <th scope="col" class="border-r px-1 py-2 sm:px-2">Phần TNTT/tháng <br>(triệu đồng)</th>
+          <th scope="col" class="border-r px-1 py-2 sm:px-2">Thuế suất <br>(%)</th>
         </tr>
       </thead>
       <tbody>

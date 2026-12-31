@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from './ui/input-group';
 
-const model = defineModel();
+const model = defineModel<string>();
+defineProps<{ id?: string; describedBy?: string }>();
 
 const maskaOption = {
   mask: "#,###,###,###,###,###,###",
@@ -11,7 +12,8 @@ const maskaOption = {
 </script>
 <template>
   <InputGroup>
-    <InputGroupInput placeholder="0" v-model="model" v-maska:[maskaOption] />
+    <InputGroupInput :id="id" :aria-describedby="describedBy" inputmode="numeric" placeholder="0" v-model="model"
+      v-maska:[maskaOption] />
     <InputGroupAddon align="inline-end">
       <InputGroupText>VND</InputGroupText>
     </InputGroupAddon>

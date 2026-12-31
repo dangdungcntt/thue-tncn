@@ -15,7 +15,7 @@ export type TaxConfig = {
     socialInsurancePercent: number
     healthInsurancePercent: number
     employmentInsurancePercent: number
-    maxMonthlySocialInsuraneSalary: number
+    maxMonthlySocialInsuranceSalary: number
     levels: TaxLevel[]
     employmentInsuranceFactor: number
     minMonthlySalaryByZone: {
@@ -27,15 +27,20 @@ export type TaxConfig = {
 }
 
 export type Zone = 'I' | 'II' | 'III' | 'IV'
+export type TaxYear = '2026' | '2027'
 
 export type TaxInputForm = {
-    salaryMode: string;
+    year: TaxYear;
+    salaryMode: 'month' | 'year';
     salaryInput: string;
     numberOfDependent: number;
-    insuranceMode: 'salary' | 'payed',
+    insuranceMode: 'salary' | 'paid',
     insuranceSalaryMode: 'full' | 'custom',
-    insuranceInput: string,
-    payedTaxInput: string
+    insuranceSalaryInput: string,
+    paidInsuranceInput: string,
+    paidTaxInput: string,
+    medicalExpenseInput: string,
+    educationExpenseInput: string,
     zone: Zone
 }
 
