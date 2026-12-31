@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { vMaska } from 'maska/vue';
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from './ui/input-group';
 
 const model = defineModel<string>();
@@ -13,7 +14,7 @@ const maskaOption = {
 <template>
   <InputGroup>
     <InputGroupInput :id="id" :aria-describedby="describedBy" inputmode="numeric" placeholder="0" v-model="model"
-      v-maska:[maskaOption] />
+      v-maska="maskaOption" />
     <InputGroupAddon align="inline-end">
       <InputGroupText>VND</InputGroupText>
     </InputGroupAddon>

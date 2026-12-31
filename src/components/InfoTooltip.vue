@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { InfoIcon } from 'lucide-vue-next';
+import { InfoIcon } from '@lucide/vue';
 import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
 
 defineProps<{ tooltip: string }>()
