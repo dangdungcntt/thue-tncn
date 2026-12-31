@@ -124,8 +124,15 @@ const { resultRows } = useAnnualTaxCalculator(state);
         </p>
       </fieldset>
     </section>
-    <div class="min-w-0 space-y-6 lg:col-span-7">
-      <section class="space-y-3 border-t pt-2 lg:border-0 lg:pt-0">
+    <div class="min-w-0 space-y-6 border-t pt-2 lg:col-span-7 lg:border-0 lg:pt-0">
+      <section v-if="isMonthly" class="space-y-3">
+        <h2 class="text-xl font-medium my-4">Thuế thu nhập cá nhân hàng tháng</h2>
+        <div class="overflow-x-auto">
+          <MonthResultTable :before="monthlyRows2026" :after="monthlyRows2027"
+            :below-minimum-before="belowMinimum2026" :below-minimum-after="belowMinimum2027" />
+        </div>
+      </section>
+      <section class="space-y-3">
         <h2 class="text-2xl font-medium my-4">{{ isMonthly ? 'Ước tính thuế cả năm' : 'Kết quả quyết toán thuế cả năm' }}</h2>
         <div v-if="!isMonthly" class="flex items-start gap-3">
           <span class="shrink-0 text-sm font-medium leading-5">Kỳ quyết toán</span>
@@ -149,13 +156,6 @@ const { resultRows } = useAnnualTaxCalculator(state);
               </tr>
             </tbody>
           </table>
-        </div>
-      </section>
-      <section v-if="isMonthly" class="space-y-3">
-        <h2 class="text-xl font-medium">Thuế thu nhập cá nhân hàng tháng</h2>
-        <div class="overflow-x-auto">
-          <MonthResultTable :before="monthlyRows2026" :after="monthlyRows2027"
-            :below-minimum-before="belowMinimum2026" :below-minimum-after="belowMinimum2027" />
         </div>
       </section>
     </div>
